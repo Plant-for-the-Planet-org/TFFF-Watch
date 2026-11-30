@@ -2,12 +2,12 @@
 
 import HeaderMenu from "@/components/HeaderMenu";
 import Hr from "@/components/ui/Hr";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import HeaderCountry from "./HeaderCountry";
 import HeaderLinks from "./HeaderLinks";
+import HeaderLogo from "./HeaderLogo";
 import { Spacer } from "@/components/ui/layout";
 import Link from "next/link";
 
@@ -107,17 +107,10 @@ export default function Header() {
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <div>
-      <Link href="/">
-        <Image
-          className=" h-[24px] w-[160px] lg:h-[48px] lg:w-[256px]"
-          width={256}
-          height={32}
-          src={
-            light
-              ? "/assets/tfffwatch-header-logo-white.svg"
-              : "/assets/tfffwatch-header-logo.svg"
-          }
-          alt="TFFF Watch"
+      <Link href="/" aria-label="TFFF Watch">
+        <HeaderLogo
+          light={light}
+          className="h-[24px] w-[160px] lg:h-[48px] lg:w-[256px]"
         />
       </Link>
     </div>

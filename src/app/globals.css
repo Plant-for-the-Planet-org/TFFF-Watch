@@ -103,6 +103,29 @@
 @import "../styles/dynamics.css";
 @import "../styles/overwrites.css";
 
+/* Header logo: one SVG, colours swap with a transition (see HeaderLogo.tsx). */
+.brand-logo .logo-main {
+  fill: var(--theme-base);
+  transition: fill 300ms ease;
+}
+.brand-logo .logo-line {
+  stroke: var(--theme-base);
+  transition: stroke 300ms ease;
+}
+.brand-logo .logo-detail {
+  fill: #fff;
+  transition: fill 300ms ease;
+}
+.brand-logo[data-light="true"] .logo-main {
+  fill: #fff;
+}
+.brand-logo[data-light="true"] .logo-line {
+  stroke: #fff;
+}
+.brand-logo[data-light="true"] .logo-detail {
+  fill: var(--theme-base);
+}
+
 /* 3rd pary overwrites */
 /* @import "../styles/cookieconsent.css"; */
 
