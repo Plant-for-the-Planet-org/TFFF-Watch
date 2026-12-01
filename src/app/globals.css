@@ -105,11 +105,11 @@
 
 /* Header logo: one SVG, colours swap with a transition (see HeaderLogo.tsx). */
 .brand-logo .logo-main {
-  fill: var(--theme-base);
+  fill: #333333;
   transition: fill 300ms ease;
 }
 .brand-logo .logo-line {
-  stroke: var(--theme-base);
+  stroke: #333333;
   transition: stroke 300ms ease;
 }
 .brand-logo .logo-detail {
@@ -123,7 +123,7 @@
   stroke: #fff;
 }
 .brand-logo[data-light="true"] .logo-detail {
-  fill: var(--theme-base);
+  fill: #333333;
 }
 
 /* 3rd pary overwrites */
