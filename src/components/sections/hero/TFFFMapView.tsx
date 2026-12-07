@@ -175,7 +175,7 @@ function TFFFCountryMapViewInner(props: TFFFCountryMapViewProps) {
 
   return (
     <div>
-      <div className="hidden md:flex md:px-4 lg:px-5 xl:px-6">
+      <div className="hidden md:flex md:justify-center md:px-4 lg:px-5 xl:px-6">
         <HeaderCountry />
       </div>
       <Spacer />
