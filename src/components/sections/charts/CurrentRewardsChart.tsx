@@ -4,7 +4,6 @@ import { useEffect, useState, useMemo } from "react";
 import { DATASET_LATEST_YEAR } from "@/domain/dataset";
 import { Spacer } from "@/components/ui/layout";
 import { useWorldMapStore } from "@/stores/map.store";
-import { eligibilityColor } from "@/domain/eligibility";
 import { buildRewardsDonut } from "./transforms/rewards-donut";
 import { LazyDonutChart as DonutChart } from "./lazy";
 
@@ -58,11 +57,8 @@ export default function CurrentRewardsChart() {
       <Spacer />
       <Spacer />
       <DonutChart
-        // Every segment in the theme green.
-        data={chartData.countries.map((c) => ({
-          ...c,
-          color: eligibilityColor("ELIGIBLE"),
-        }))}
+        // Theme green = eligible, theme blue = almost eligible.
+        data={chartData.countries}
         centerLabel={`$${(chartData.sum / 1000000000).toFixed(1)}bn`}
       />
       <Spacer />
