@@ -34,29 +34,40 @@ export function EligibilityLegend({
   statuses?: Eligibility[];
 } = {}) {
   const items = ELIGIBILITY_LEGEND.filter((item) =>
-    statuses.includes(item.status)
+    statuses.includes(item.status),
   );
   return (
     <ul
       className={twMerge(
         "grid grid-cols-1 gap-3 md:gap-4",
-        items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+        items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3",
       )}
     >
-      {items.map((item) => (
-        <li
-          key={item.status}
-          className="rounded-2xl bg-primary-medium-light padding-3 typo-p"
-        >
-          <span
-            aria-hidden
-            className="block w-6 h-4 rounded"
-            style={{ backgroundColor: eligibilityColor(item.status) }}
-          />
-          <p className="mt-2">{item.title}</p>
-          <p className="text-sm italic text-base-text/60">{item.note}</p>
-        </li>
-      ))}
+      {items.map((item, i) => {
+        // With two cards side by side, right-align the left one so both
+        // contents sit close to the centre, like the chart above.
+        const rightAlign = items.length === 2 && i === 0;
+        return (
+          <li
+            key={item.status}
+            className={twMerge(
+              "rounded-2xl bg-primary-medium-light padding-3 typo-p",
+              rightAlign && "md:text-right",
+            )}
+          >
+            <span
+              aria-hidden
+              className={twMerge(
+                "block w-6 h-4 rounded",
+                rightAlign && "md:ml-auto",
+              )}
+              style={{ backgroundColor: eligibilityColor(item.status) }}
+            />
+            <p className="mt-2">{item.title}</p>
+            <p className="text-sm italic text-base-text/60">{item.note}</p>
+          </li>
+        );
+      })}
     </ul>
   );
 }
