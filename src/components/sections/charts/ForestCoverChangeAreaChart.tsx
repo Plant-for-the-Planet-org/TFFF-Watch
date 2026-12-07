@@ -38,6 +38,19 @@ const SERIES = [
   { key: "degradation", label: "Degraded" },
 ] as const;
 
+const LEGEND = [
+  {
+    key: "deforestation",
+    title: "Deforested",
+    note: "Forest cleared in the year",
+  },
+  {
+    key: "degradation",
+    title: "Degraded",
+    note: "Forest damaged but still standing",
+  },
+] as const;
+
 function formatTickValue(value: number) {
   return `${toReadable(Math.abs(value))} ha`;
 }
@@ -101,19 +114,6 @@ export default function ForestCoverChangeAreaChart() {
 
   return (
     <div>
-      <div className="flex justify-end">
-        <div className="font-thin">
-          <div className="flex gap-2 items-center">
-            <div className={twMerge("w-6 h-4", `bg-[#EB5756]`)}></div>
-            <p>Deforested</p>
-          </div>
-          <div className="flex gap-2 items-center">
-            <div className={twMerge("w-6 h-4", `bg-[#F1994A]`)}></div>
-            <p>Degraded</p>
-          </div>
-        </div>
-      </div>
-
       <div style={{ width: "100%", height: 420 }}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={chartData}>
@@ -148,6 +148,26 @@ export default function ForestCoverChangeAreaChart() {
           </AreaChart>
         </ResponsiveContainer>
       </div>
+
+      {/* Legend cards below the chart, same look as the eligibility legend. */}
+      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 max-w-2xl mx-auto mt-4">
+        {LEGEND.map((item) => (
+          <li
+            key={item.key}
+            className={twMerge(
+              "rounded-2xl bg-primary-medium-light padding-3 typo-p",
+            )}
+          >
+            <span
+              aria-hidden
+              className="block w-6 h-4 rounded"
+              style={{ backgroundColor: strokes[item.key] }}
+            />
+            <p className="mt-2">{item.title}</p>
+            <p className="text-sm italic text-base-text/60">{item.note}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

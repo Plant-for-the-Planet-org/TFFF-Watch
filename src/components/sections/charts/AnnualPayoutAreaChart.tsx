@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import {
   Area,
   AreaChart,
+  CartesianGrid,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -88,6 +89,7 @@ export default function AnnualPayoutAreaChart() {
               <stop offset="100%" stopColor="#FFFFFF" stopOpacity={0} />
             </linearGradient>
           </defs>
+          <CartesianGrid strokeDasharray="3 3" />
           <YAxis
             type="number"
             fontSize={14}
