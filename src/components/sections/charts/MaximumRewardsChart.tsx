@@ -30,9 +30,9 @@ export default function MaximumRewardsChart() {
   if (isLoading) {
     return (
       <div className="bg-background border border-primary-light rounding-lg outer-padding-3">
-        <div className="max-w-3xs mx-auto">
+        <div className="max-w-sm mx-auto">
           <h2 className="typo-h2 font-bold text-center">Maximum Rewards</h2>
-          <p className="text-sm text-center text-foreground">
+          <p className="text-sm text-center text-foreground sm:min-h-10">
             If countries ended deforestation and forest degradation entirely
           </p>
         </div>
@@ -46,9 +46,9 @@ export default function MaximumRewardsChart() {
 
   return (
     <div className="bg-white border border-primary-medium-light rounding-xl padding-3">
-      <div className="max-w-3xs mx-auto">
+      <div className="max-w-sm mx-auto">
         <h2 className="typo-h2 font-bold text-center">Maximum Rewards</h2>
-        <p className="text-sm text-center text-foreground">
+        <p className="text-sm text-center text-foreground sm:min-h-10">
           If countries ended deforestation and forest degradation entirely
         </p>
       </div>
