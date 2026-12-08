@@ -21,9 +21,10 @@ export default function CountrySignatories({
   return (
     <div className="border border-base-gray/50 rounded-xl padding-3">
       <div className="flex flex-col divide-y divide-base-gray">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="font-bold typo-h2 flex items-center gap-2">
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="typo-p flex items-center gap-3">
             <Image
+              className="shrink-0"
               width={32}
               height={32}
               src={
@@ -48,7 +49,7 @@ export default function CountrySignatories({
                 TFFF Declaration
               </Link>
             </p>
-          </h2>
+          </div>
           <Button
             type="button"
             cn="min-w-40 sm:shrink-0"

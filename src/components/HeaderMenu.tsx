@@ -15,6 +15,11 @@ export default function HeaderMenu({ light = false }: { light?: boolean }) {
     { id: 2, href: "investment-tracker/Norway", label: "Investment Tracker" },
     // { id: 3, href: "friends-of-the-tfff", label: "Friends of the TFFF" },
     { id: 4, href: "news", label: "News" },
+    {
+      id: 7,
+      href: "https://plansfortheplanet.substack.com",
+      label: "Analysis",
+    },
     { id: 5, href: "about-tfff-watch", label: "About TFFF Watch" },
     { id: 6, href: "press", label: "Press" },
   ]);
@@ -46,7 +51,14 @@ export default function HeaderMenu({ light = false }: { light?: boolean }) {
             {options.map((el, key) => (
               <MenuItem key={el.id} as="div">
                 <Link
-                  href={el.href.startsWith("/") ? el.href : `/${el.href}`}
+                  href={
+                    el.href.startsWith("/") || el.href.startsWith("http")
+                      ? el.href
+                      : `/${el.href}`
+                  }
+                  {...(el.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                   className={twMerge(
                     "block w-full typo-p py-4",
                     key === 0 && "pt-0",

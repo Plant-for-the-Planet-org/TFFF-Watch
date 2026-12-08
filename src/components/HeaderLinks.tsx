@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { twJoin } from "tailwind-merge";
 
+const SUBSTACK_URL = "https://plansfortheplanet.substack.com";
+
 export default function HeaderLinks() {
   const pathname = usePathname();
 
@@ -33,6 +35,13 @@ export default function HeaderLinks() {
       label: "News",
       isActive: false,
     },
+    {
+      id: 7,
+      href: SUBSTACK_URL,
+      label: "Analysis",
+      isActive: false,
+      external: true,
+    },
     { id: 5, href: "/about-tfff-watch", label: "About", isActive: false },
     { id: 6, href: "/press", label: "Press", isActive: false },
   ]);
@@ -50,6 +59,8 @@ export default function HeaderLinks() {
         if (location.hash === "#estimated-payouts") {
           o.isActive = true;
         } else o.isActive = false;
+      } else if (o.href.startsWith("http")) {
+        o.isActive = false;
       } else {
         if (pathname.includes(o.href)) {
           o.isActive = true;
@@ -71,6 +82,9 @@ export default function HeaderLinks() {
           key={option.id}
           href={option.href}
           aria-current={option.isActive ? "page" : undefined}
+          {...(option.external
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
           className={twJoin(
             "rounded-md px-1 transition-colors text-white hover:text-white/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary",
           )}
