@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { Spacer } from "@/components/ui/layout";
 import { useWorldMapStore } from "@/stores/map.store";
+import { eligibilityColor } from "@/domain/eligibility";
 import { buildRewardsDonut } from "./transforms/rewards-donut";
 import { LazyDonutChart as DonutChart } from "./lazy";
 
@@ -29,9 +30,9 @@ export default function MaximumRewardsChart() {
   if (isLoading) {
     return (
       <div className="bg-background border border-primary-light rounding-lg outer-padding-3">
-        <div className="max-w-3xs mx-auto">
+        <div className="max-w-sm mx-auto">
           <h2 className="typo-h2 font-bold text-center">Maximum Rewards</h2>
-          <p className="text-sm text-center text-foreground">
+          <p className="text-sm text-center text-foreground sm:min-h-10">
             If countries ended deforestation and forest degradation entirely
           </p>
         </div>
@@ -45,15 +46,19 @@ export default function MaximumRewardsChart() {
 
   return (
     <div className="bg-white border border-primary-medium-light rounding-xl padding-3">
-      <div className="max-w-3xs mx-auto">
+      <div className="max-w-sm mx-auto">
         <h2 className="typo-h2 font-bold text-center">Maximum Rewards</h2>
-        <p className="text-sm text-center text-foreground">
+        <p className="text-sm text-center text-foreground sm:min-h-10">
           If countries ended deforestation and forest degradation entirely
         </p>
       </div>
       <Spacer />
       <DonutChart
-        data={chartData.countries}
+        // Every segment in the theme green.
+        data={chartData.countries.map((c) => ({
+          ...c,
+          color: eligibilityColor("ELIGIBLE"),
+        }))}
         centerLabel={`$${(chartData.sum / 1000000000).toFixed(1)}bn`}
       />
       <Spacer />

@@ -21,7 +21,7 @@ export default function HeaderCountry() {
   return (
     <div>
       <Spacer />
-      <p className="flex gap-2 items-center">
+      <p className="flex gap-2 items-center justify-center">
         {/* Decorative: the country name is stated in the adjacent <b>. */}
         <img className="w-6 h-4 p-0.5" alt="" src={details.flagImgUrl} />
         <b>{details.name}</b>
